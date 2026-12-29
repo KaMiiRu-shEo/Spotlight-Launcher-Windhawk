@@ -1,0 +1,122 @@
+case_id	name	query	expect_match	expect_at_start	highlight_start	highlight_end	note
+P001	微信	weixin	yes	yes	0	2	全拼，从名称开头命中；微wēi、信xìn，区间[0,2)
+P002	微信	wx	yes	yes	0	2	首字母：微w+信x，区间[0,2)
+P003	微信	weix	yes	yes	0	2	混排：微全拼wei+信首字母x，区间[0,2)
+P004	微信	wxin	yes	yes	0	2	混排：微首字母w+信全拼xin，区间[0,2)
+P005	微信	wei'xin	yes	yes	0	2	英文单引号U+0027逐字分隔：wei'xin，区间[0,2)
+P006	微信	wei’xin	yes	yes	0	2	中文弯引号U+2019逐字分隔：wei’xin，区间[0,2)
+P007	微信	xin	yes	no	1	2	从中间命中：仅信xìn，UTF-16下标1到2
+P008	微信	x	yes	no	1	2	单字母首字母从中间命中：信x，区间[1,2)
+P009	微信	WEIXIN	yes	yes	0	2	全大写，大小写不敏感，区间[0,2)
+P010	微信	WeIxIn	yes	yes	0	2	大小写混写，区间[0,2)
+P011	微信	w	yes	yes	0	1	单字母首字母从开头命中：微w，区间[0,1)
+P012	微信	v	no	-	-	-	单字母反例：v不是微(w)或信(x)的首字母或全拼
+P013	微信	weixi	no	-	-	-	半截拼音：信xìn不是xi结尾，也不是xii
+P014	微信	weixn	no	-	-	-	半截拼音：信xìn缺i，weixn不是完整拼音
+P015	微信	wei xin	no	-	-	-	用空格代替分隔符：空格是拼音匹配的障碍
+P016	微信	wēixìn	no	-	-	-	带声调符号ē和ì，规则只接受不输声调字母
+P017	微信	wei2xin	no	-	-	-	带声调数字2，规则不接受声调数字
+P018	微信	'weixin	no	-	-	-	开头分隔符：引号前没有字符，无效查询
+P019	微信	weixin'	no	-	-	-	结尾分隔符：引号后没有字符，无效查询
+P020	微信	wei''xin	no	-	-	-	连续分隔符：两个引号之间为空，无效查询
+P021	微信	weixin1	no	-	-	-	不合法字符：含数字1
+P022	微信	wei@xin	no	-	-	-	不合法字符：含@
+P023	微信	，	no	-	-	-	不合法字符：全角逗号U+FF0C，不是拼音字母
+P024	重庆	chongqing	yes	yes	0	2	全拼；重有chóng/zhòng/tóng，庆qìng；取chóng+qing，区间[0,2)
+P025	重庆	zhongqing	yes	yes	0	2	多音字读音：重zhòng+庆qìng，区间[0,2)
+P026	重庆	cq	yes	yes	0	2	首字母：重chong首字母c+庆q，区间[0,2)
+P027	重庆	zq	yes	yes	0	2	首字母，多音字zhong：z+q，区间[0,2)
+P028	重庆	chongq	yes	yes	0	2	混排：重全拼chong+庆首字母q，区间[0,2)
+P029	重庆	chong'qing	yes	yes	0	2	英文单引号U+0027逐字分隔，区间[0,2)
+P030	重庆	zhong’qing	yes	yes	0	2	中文弯引号U+2019逐字分隔，多音字zhong，区间[0,2)
+P031	重庆	qing	yes	no	1	2	从中间命中：仅庆qìng，区间[1,2)
+P032	重庆	q	yes	no	1	2	单字母首字母从中间命中：庆q，区间[1,2)
+P033	重庆	CQ	yes	yes	0	2	大写首字母，区间[0,2)
+P034	重庆	x	no	-	-	-	单字母反例：重的有效首字母c/z/t与庆首字母q均不含x
+P035	重庆	chongqin	no	-	-	-	半截拼音：庆qìng缺g
+P036	重庆	chong qing	no	-	-	-	用空格代替分隔符
+P037	音乐	yinyue	yes	yes	0	2	全拼；音yīn、乐yuè，区间[0,2)
+P038	音乐	yinle	yes	yes	0	2	多音字读音：乐lè，音yīn+乐lè，区间[0,2)
+P039	音乐	yy	yes	yes	0	2	首字母：音y+乐y，区间[0,2)
+P040	音乐	yl	yes	yes	0	2	首字母，多音字乐lè：音y+乐l，区间[0,2)
+P041	音乐	YY	yes	yes	0	2	大写首字母，区间[0,2)
+P042	音乐	yin'yue	yes	yes	0	2	英文单引号U+0027逐字分隔，区间[0,2)
+P043	音乐	yin’le	yes	yes	0	2	中文弯引号U+2019逐字分隔，乐lè，区间[0,2)
+P044	音乐	yyue	yes	yes	0	2	混排：音首字母y+乐全拼yue，区间[0,2)
+P045	音乐	yue	yes	no	1	2	从中间命中：乐yuè，区间[1,2)
+P046	音乐	y	yes	yes	0	1	单字母首字母从开头命中：音y，区间[0,1)
+P047	音乐	yinyve	no	-	-	-	y是韵母不是ü，乐yuè不能写成yve
+P048	音乐	yinyuee	no	-	-	-	半截/多余字母：乐yuè后多写e
+P049	银行	yinhang	yes	yes	0	2	全拼，多音字行háng：银yín+行háng，区间[0,2)
+P050	银行	yinxing	yes	yes	0	2	全拼，多音字行xíng：银yín+行xíng，区间[0,2)
+P051	银行	yh	yes	yes	0	2	首字母，行háng取h：银y+行h，区间[0,2)
+P052	银行	yx	yes	yes	0	2	首字母，行xíng取x：银y+行x，区间[0,2)
+P053	银行	yinh	yes	yes	0	2	混排：银全拼yin+行首字母h（háng），区间[0,2)
+P054	银行	hang	yes	no	1	2	从中间命中：行háng，区间[1,2)
+P055	银行	xing	yes	no	1	2	从中间命中：行xíng，区间[1,2)
+P056	银行	yinháng	no	-	-	-	带声调符号á，规则不接受声调符号
+P057	银行	yinhan	no	-	-	-	半截拼音：行háng缺g
+P058	女娲	nvwa	yes	yes	0	2	ü写v：女nǚ→nv，娲wā；区间[0,2)
+P059	女娲	nüwa	yes	yes	0	2	ü直接输入ü：女nǚ，娲wā；区间[0,2)
+P060	女娲	NVWA	yes	yes	0	2	大写，ü写v，区间[0,2)
+P061	女娲	nw	yes	yes	0	2	首字母：女nǚ首字母n+娲w，区间[0,2)
+P062	女娲	wa	yes	no	1	2	从中间命中：娲wā，区间[1,2)
+P063	女娲	nuwa	no	-	-	-	不接受ü写成u：女nǚ不能写成nu
+P064	女娲	nv	yes	yes	0	1	单字全拼：女nǚ→nv，区间[0,1)
+P065	女娲	nǚwa	no	-	-	-	带声调的ǚ属于声调符号，只接受v或ü
+P066	旅游	lvyou	yes	yes	0	2	ü写v：旅lǚ→lv，游yóu；区间[0,2)
+P067	旅游	lüyou	yes	yes	0	2	ü直接输入ü：旅lǚ，游yóu；区间[0,2)
+P068	旅游	ly	yes	yes	0	2	首字母：旅lǚ首字母l+游y，区间[0,2)
+P069	旅游	lv'you	yes	yes	0	2	英文单引号U+0027逐字分隔，区间[0,2)
+P070	旅游	lü’yóu	no	-	-	-	带声调符号ó，规则不接受声调符号
+P071	旅游	luyou	no	-	-	-	不接受ü写成u：旅lǚ不能写成lu
+P072	旅游	you	yes	no	1	2	从中间命中：游yóu，区间[1,2)
+P073	微軟商店	weiruanshangdian	yes	yes	0	4	繁体全拼：微wēi軟ruǎn商shāng店diàn，区间[0,4)
+P074	微軟商店	wrsd	yes	yes	0	4	繁体首字母：w+r+s+d，区间[0,4)
+P075	微軟商店	ruanshangdian	yes	no	1	4	从中间命中：軟1商2店3，区间[1,4)
+P076	微軟商店	wrs	yes	yes	0	3	首字母前缀：微0軟1商2，区间[0,3)
+P077	微軟商店	weiruan	yes	yes	0	2	混排/全拼前缀：微0軟1，区间[0,2)
+P078	微軟商店	shangdian	yes	no	2	4	从中间命中：商2店3，区间[2,4)
+P079	網易雲音樂	wangyiyunyinyue	yes	yes	0	5	繁体全拼：網wǎng易yì雲yún音yīn樂yuè，区间[0,5)
+P080	網易雲音樂	wyyyy	yes	yes	0	5	繁体首字母：網w易y雲y音y樂y共5个字，区间[0,5)
+P081	網易雲音樂	yinyue	yes	no	3	5	从中间命中：音3樂4，区间[3,5)
+P082	網易雲音樂	yunyinle	yes	no	2	5	多音字樂lè：雲2音3樂4，区间[2,5)
+P083	網易雲音樂	wyyun	yes	yes	0	3	混排：網w+易y+雲yun，区间[0,3)
+P084	網易雲音樂	wangyi	yes	yes	0	2	全拼前缀：網0易1，区间[0,2)
+P085	設定	sheding	yes	yes	0	2	繁体全拼：設shè定dìng，区间[0,2)
+P086	設定	sd	yes	yes	0	2	繁体首字母：設s+定d，区间[0,2)
+P087	設定	ding	yes	no	1	2	从中间命中：定dìng，区间[1,2)
+P088	設定	shed	yes	yes	0	2	混排：設she+定首字母d，区间[0,2)
+P089	QQ音乐	yinyue	yes	no	2	4	下标Q0Q1音2乐3；谐音/拼音只从音2开始，区间[2,4)
+P090	QQ音乐	yy	yes	no	2	4	下标Q0Q1音2乐3；首字母命中音2乐3，区间[2,4)
+P091	QQ音乐	yue	yes	no	3	4	从中间命中：乐3，区间[3,4)
+P092	QQ音乐	qq	no	-	-	-	无中文命中：拉丁Q不参与拼音匹配
+P093	QQ音乐	qqyinyue	no	-	-	-	拉丁Q是障碍：拼音不能跨过Q，也不能把Q当拼音
+P094	QQ音乐	qinyue	no	-	-	-	拉丁Q是障碍且q不是音/乐的有效读音
+P095	Pro 微信	weixin	yes	no	4	6	下标P0r1o2空格3微4信5；weixin命中微4信5，区间[4,6)
+P096	Pro 微信	wx	yes	no	4	6	首字母命中微4信5，区间[4,6)
+P097	Pro 微信	xin	yes	no	5	6	从中间命中：信5，区间[5,6)
+P098	Pro 微信	proweixin	no	-	-	-	中英间空格是障碍：拼音不能跨过空格，Pro也不能当拼音
+P099	Pro 微信	pwx	no	-	-	-	p不属于中文有效拼音，且拉丁/空格是障碍
+P100	WPS Office	wps	no	-	-	-	无中文名称：WPS是拉丁字母，没有拼音匹配
+P101	WPS Office	office	no	-	-	-	无中文名称：office是拉丁字母，没有拼音匹配
+P102	微信 Pro	weixin	yes	yes	0	2	中英混排：开头中文微0信1命中，区间[0,2)
+P103	微信 Pro	pro	no	-	-	-	Pro是拉丁字母，不参与拼音匹配
+P104	微信 Pro	weixinpro	no	-	-	-	中英间空格是障碍：拼音不能跨过空格匹配Pro
+P105	微信 Pro	xin	yes	no	1	2	从中间命中：信1，区间[1,2)
+P106	记事本	jishiben	yes	yes	0	3	全拼：记jì事shì本běn，区间[0,3)
+P107	记事本	jsb	yes	yes	0	3	首字母：j+s+b，区间[0,3)
+P108	记事本	jisb	yes	yes	0	3	混排：记ji+事s+本b，区间[0,3)
+P109	记事本	ji'shi'ben	yes	yes	0	3	英文单引号U+0027逐字分隔，区间[0,3)
+P110	记事本	shiben	yes	no	1	3	从中间命中：事1本2，区间[1,3)
+P111	记事本	ben	yes	no	2	3	从中间命中：本2，区间[2,3)
+P112	记事本	jishb	no	-	-	-	半截拼音：事shì不能缩写成sh；首字母只能是s
+P113	记事本	JiShiBen	yes	yes	0	3	大小写混写全拼，区间[0,3)
+P114	计算器	jisuanqi	yes	yes	0	3	全拼：计jì算suàn器qì，区间[0,3)
+P115	计算器	jsq	yes	yes	0	3	首字母：j+s+q，区间[0,3)
+P116	计算器	jsuanq	yes	yes	0	3	混排：计j+算suan+器q，区间[0,3)
+P117	计算器	suanqi	yes	no	1	3	从中间命中：算1器2，区间[1,3)
+P118	微信（测试版）	weixin	yes	yes	0	2	下标微0信1（2测3试4版5）6；weixin命中微0信1，区间[0,2)
+P119	微信（测试版）	ceshi	yes	no	3	5	从中间命中：测3试4，全角括号是边界障碍，区间[3,5)
+P120	微信（测试版）	ban	yes	no	5	6	从中间命中：版5，区间[5,6)
+P121	微信（测试版）	weixinceshi	no	-	-	-	全角左括号（是障碍：拼音不能从微信跨过括号匹配测试
